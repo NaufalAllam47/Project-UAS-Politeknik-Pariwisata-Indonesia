@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Direktur Politeknik Pariwisata Indonesia">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F2A44"/>
+      <stop offset="1" stop-color="#1E4A73"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8C878"/>
+      <stop offset="1" stop-color="#C89B3C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="380" r="230" fill="#D4AF37" opacity="0.14"/>
+  <circle cx="680" cy="150" r="110" fill="#FFFFFF" opacity="0.05"/>
+  <!-- Siluet pose formal -->
+  <path d="M140 1000 C150 790 250 700 400 700 C550 700 650 790 660 1000 Z" fill="#0B1F35"/>
+  <path d="M330 700 L400 840 L470 700 L430 670 H370 Z" fill="#FFFFFF" opacity="0.92"/>
+  <path d="M380 720 L420 720 L430 840 L400 900 L370 840 Z" fill="url(#gold)"/>
+  <circle cx="400" cy="520" r="128" fill="#E9D6B8"/>
+  <path d="M272 500 C274 390 330 350 400 350 C470 350 526 390 528 500 C500 440 460 420 400 420 C340 420 300 440 272 500 Z" fill="#1E293B"/>
+  <path d="M272 520 C280 560 300 590 330 600 L300 640 L270 600 Z" fill="#F0E2CD"/>
+  <g fill="#0F2A44">
+    <circle cx="358" cy="520" r="9"/>
+    <circle cx="442" cy="520" r="9"/>
+    <path d="M360 590 Q400 618 440 590" fill="none" stroke="#0F2A44" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <rect x="0" y="900" width="800" height="100" fill="#081627" opacity="0.55"/>
+  <text x="400" y="960" text-anchor="middle" fill="#F5D48A" font-family="Arial, sans-serif" font-size="28" letter-spacing="5">DIREKTUR</text>
+</svg>

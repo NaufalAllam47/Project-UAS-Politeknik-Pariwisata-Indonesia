@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-label="Paket Wisata Edukasi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F2A44"/>
+      <stop offset="1" stop-color="#2A628F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8C878"/>
+      <stop offset="1" stop-color="#C89B3C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="625" fill="url(#bg)"/>
+  <circle cx="820" cy="130" r="150" fill="#D4AF37" opacity="0.16"/>
+  <path d="M0 480 C180 420 300 470 470 500 C660 535 800 460 1000 500 L1000 625 L0 625 Z" fill="#0B1F35" opacity="0.65"/>
+  <g transform="translate(500 290)" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-130" y="-140" width="260" height="280" rx="24"/>
+    <path d="M-130 -50 H130"/>
+    <path d="M-65 -180 V-100 M65 -180 V-100"/>
+    <path d="M-55 30 L-10 75 L75 -15" stroke-width="16"/>
+  </g>
+  <text x="500" y="560" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="36" font-weight="700">Wisata Edukasi &amp; Workshop Kampus</text>
+</svg>

@@ -2,8 +2,119 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: Arial, Helvetica, 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-display: Arial, Helvetica, 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: Arial, Helvetica, 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    --color-navy: #0F2A44;
+    --color-navy-950: #081627;
+    --color-navy-900: #0B1F35;
+    --color-navy-800: #163A5C;
+    --color-navy-700: #1E4A73;
+    --color-gold: #C89B3C;
+    --color-gold-light: #D4AF37;
+    --color-gold-soft: #FFEFD6;
+    --color-gold-pale: #FBF4E4;
+    --color-surface: #F8FAFC;
+    --color-ink: #1E293B;
+
+    --shadow-soft: 0 24px 60px -30px rgba(15, 42, 68, 0.35);
+    --shadow-card: 0 12px 32px -20px rgba(15, 42, 68, 0.28);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: #f8fafc;
+        color: #1e293b;
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+    }
+
+    ::selection {
+        background-color: #c89b3c;
+        color: #0f2a44;
+    }
+
+    :focus-visible {
+        outline: 2px solid #c89b3c;
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .section-space {
+        @apply py-16 md:py-20 lg:py-24;
+    }
+
+    .field-input {
+        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 transition-colors duration-200 focus:border-[#0F2A44] focus:outline-none focus:ring-2 focus:ring-[#0F2A44]/15;
+    }
+
+    .field-label {
+        @apply mb-1.5 block text-sm font-semibold text-[#0F2A44];
+    }
+}
+
+/* Pola dekoratif halus */
+.bg-grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+}
+
+.bg-dots-pattern {
+    background-image: radial-gradient(rgba(200, 155, 60, 0.28) 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
+}
+
+.bg-gold-glow {
+    background-image: radial-gradient(60% 60% at 82% 18%, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+}
+
+.bg-navy-glow {
+    background-image: radial-gradient(55% 70% at 90% 10%, rgba(200, 155, 60, 0.2) 0%, transparent 65%);
+}
+
+/* Transisi masuk modal lightbox */
+.lightbox-enter {
+    transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

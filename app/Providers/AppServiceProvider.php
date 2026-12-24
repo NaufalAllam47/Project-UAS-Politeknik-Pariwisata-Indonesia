@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Support\Navigation;
+use App\Support\SiteSettings;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +23,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Carbon::setLocale('id');
+
+        View::composer('*', function ($view) {
+            $view->with('siteSettings', SiteSettings::all());
+        });
+
+        View::composer(['components.navbar', 'components.footer'], function ($view) {
+            $view->with('navProdis', Navigation::prodis());
+        });
     }
 }
