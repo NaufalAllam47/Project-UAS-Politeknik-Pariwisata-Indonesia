@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\DemoContent;
+use App\Support\Slug;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,10 +23,30 @@ class Berita extends Model
         'published_at',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'user_id' => 'integer',
         'published_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $berita): void {
+            if (! $berita->exists || blank($berita->slug) || $berita->isDirty('slug')) {
+                $berita->slug = Slug::unique(
+                    $berita,
+                    (string) $berita->judul,
+                    $berita->slug,
+                    'slug',
+                    220
+                );
+            }
+        });
+    }
 
     public function user(): BelongsTo
     {
@@ -37,6 +58,14 @@ class Berita extends Model
         return $query
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now());
+    }
+
+    public function scopeDraft(Builder $query): Builder
+    {
+        return $query->where(function (Builder $sub) {
+            $sub->whereNull('published_at')
+                ->orWhere('published_at', '>', now());
+        });
     }
 
     public function scopeKategori(Builder $query, ?string $kategori): Builder

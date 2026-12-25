@@ -35,7 +35,7 @@ class SiteSettings
             'email_resmi' => 'humas@poltekpar.ac.id',
             'jam_layanan' => 'Senin – Jumat, 08.00 – 16.00 WITA',
             'link_siakad' => 'https://siakad.poltekpar.ac.id',
-            'link_pmb' => 'https://pmb.poltekpar.ac.id',
+            'link_pmb' => '',
             'maps_embed_url' => 'https://www.google.com/maps?q=Nusa+Dua,+Badung,+Bali&output=embed',
             'instagram_url' => 'https://www.instagram.com/',
             'facebook_url' => 'https://www.facebook.com/',

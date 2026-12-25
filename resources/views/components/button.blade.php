@@ -6,6 +6,7 @@
     'iconRight' => null,
     'type' => 'button',
     'target' => null,
+    'disabled' => false,
 ])
 
 @php
@@ -39,7 +40,7 @@
         @if ($iconRight)<x-icon :name="$iconRight" class="h-4 w-4 shrink-0" />@endif
     </a>
 @else
-    <button type="{{ $type }}" {{ $attributes->merge(['class' => $classes]) }}>
+    <button type="{{ $type }}" @disabled($disabled) {{ $attributes->merge(['class' => $classes]) }}>
         @if ($icon)<x-icon :name="$icon" class="h-4 w-4 shrink-0" />@endif
         <span>{{ $slot }}</span>
         @if ($iconRight)<x-icon :name="$iconRight" class="h-4 w-4 shrink-0" />@endif

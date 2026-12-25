@@ -15,7 +15,11 @@ class Pengaturan extends Model
         'nilai',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'kunci' => 'string',
+        'nilai' => 'string',
     ];
 }

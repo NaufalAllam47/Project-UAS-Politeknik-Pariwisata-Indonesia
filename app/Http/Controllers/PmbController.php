@@ -65,10 +65,10 @@ class PmbController extends Controller
         ];
 
         $alurPendaftaran = [
-            ['step' => '01', 'title' => 'Daftar Akun Online', 'description' => 'Buat akun di portal PMB dan lengkapi data diri calon mahasiswa.'],
-            ['step' => '02', 'title' => 'Unggah Dokumen', 'description' => 'Unggah dokumen persyaratan dengan format PDF/JPG maksimal 2 MB.'],
-            ['step' => '03', 'title' => 'Bayar Biaya Pendaftaran', 'description' => 'Lakukan pembayaran sesuai gelombang melalui bank mitra atau virtual account.'],
-            ['step' => '04', 'title' => 'Ikuti Seleksi', 'description' => 'Cek jadwal tes potensi akademik, wawancara, atau verifikasi prestasi.'],
+            ['step' => '01', 'title' => 'Isi Formulir Online', 'description' => 'Lengkapi data diri, pilih gelombang, dan tentukan program studi melalui formulir pendaftaran di situs ini.'],
+            ['step' => '02', 'title' => 'Terima Nomor Pendaftaran', 'description' => 'Simpan nomor pendaftaran unik yang tampil setelah formulir berhasil dikirim untuk komunikasi dengan tim PMB.'],
+            ['step' => '03', 'title' => 'Verifikasi Data & Biaya', 'description' => 'Tim PMB menghubungi Anda melalui WhatsApp atau email untuk verifikasi dokumen dan informasi biaya pendaftaran.'],
+            ['step' => '04', 'title' => 'Ikuti Seleksi', 'description' => 'Cek jadwal tes potensi akademik, wawancara, atau verifikasi prestasi sesuai gelombang yang dipilih.'],
             ['step' => '05', 'title' => 'Pengumuman & Registrasi', 'description' => 'Pantau hasil seleksi dan lakukan registrasi ulang sesuai ketentuan kampus.'],
         ];
 
@@ -127,7 +127,7 @@ class PmbController extends Controller
             ],
             [
                 'q' => 'Bagaimana cara mendaftar online?',
-                'a' => 'Klik tombol "Daftar Online Sekarang" pada halaman ini untuk masuk ke portal PMB resmi, buat akun, lengkapi formulir, unggah dokumen, kemudian bayar biaya pendaftaran sesuai gelombang.',
+                'a' => 'Klik tombol "Daftar Online" pada halaman ini untuk membuka formulir pendaftaran online. Lengkapi data diri, pilih gelombang dan program studi, lalu kirim. Anda akan memperoleh nomor pendaftaran yang dapat digunakan untuk komunikasi dengan tim PMB.',
             ],
             [
                 'q' => 'Kapan jadwal seleksi dilaksanakan?',
@@ -148,7 +148,7 @@ class PmbController extends Controller
             $brosurUrl = Media::url($jadwals->first()->brosur_url, 'brosur/brosur-pmb-2027.pdf');
         }
 
-        $linkPmb = Media::externalUrl($settings['link_pmb'] ?? null) ?? 'https://pmb.poltekpar.ac.id';
+        $linkPmb = route('pmb.daftar.form');
         $waKonsultasi = WhatsApp::link('Halo Humas ' . $settings['site_name'] . ', saya ingin bertanya tentang pendaftaran PMB tahun akademik 2027/2028.');
 
         return view('pmb', compact(

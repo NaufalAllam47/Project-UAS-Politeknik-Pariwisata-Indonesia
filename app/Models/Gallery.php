@@ -20,9 +20,14 @@ class Gallery extends Model
         'is_featured',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'tour_package_id' => 'integer',
         'is_featured' => 'boolean',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public function tourPackage(): BelongsTo
@@ -40,5 +45,21 @@ class Gallery extends Model
     public function scopeFeatured(Builder $query): Builder
     {
         return $query->where('is_featured', true);
+    }
+
+    public function scopeSearch(Builder $query, ?string $keyword): Builder
+    {
+        $keyword = trim((string) $keyword);
+
+        if ($keyword === '') {
+            return $query;
+        }
+
+        $like = '%' . mb_strtolower($keyword) . '%';
+
+        return $query->where(function (Builder $sub) use ($like) {
+            $sub->whereRaw('LOWER(judul) LIKE ?', [$like])
+                ->orWhereRaw('LOWER(caption) LIKE ?', [$like]);
+        });
     }
 }

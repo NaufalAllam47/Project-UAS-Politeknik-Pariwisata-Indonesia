@@ -20,11 +20,16 @@ class JadwalPmb extends Model
         'is_active',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'tanggal_buka' => 'date',
         'tanggal_tutup' => 'date',
         'biaya_daftar' => 'decimal:2',
         'is_active' => 'boolean',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public function scopeActive(Builder $query): Builder

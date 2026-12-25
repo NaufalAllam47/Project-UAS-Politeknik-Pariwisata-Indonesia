@@ -50,22 +50,24 @@
                     </div>
                 </div>
 
-                <div class="relative lg:col-span-5">
-                    <div class="absolute -right-4 -top-4 h-full w-full rounded-[2rem] border-2 border-[#C89B3C]/40" aria-hidden="true"></div>
-                    <figure class="relative overflow-hidden rounded-[2rem] bg-slate-100 shadow-soft">
-                        <x-img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80"
-                            fallback="images/placeholder.svg"
-                            alt="Gedung kampus Politeknik Pariwisata Indonesia"
-                            class="aspect-[4/5] w-full object-cover" />
-                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#081627]/90 via-[#081627]/40 to-transparent p-6 pt-16 text-white">
-                            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8C878]">Kampus Nusa Dua, Bali</p>
-                            <p class="mt-1.5 font-display text-lg font-bold leading-snug">Lingkungan belajar terpadu dengan Teaching Hotel dan laboratorium praktik.</p>
-                        </figcaption>
-                    </figure>
+                <div class="lg:col-span-5">
+                    <div class="relative">
+                        <div class="absolute -right-4 -top-4 h-full w-full rounded-[2rem] border-2 border-[#C89B3C]/40" aria-hidden="true"></div>
+                        <figure class="relative overflow-hidden rounded-[2rem] bg-slate-100 shadow-soft">
+                            <x-img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80"
+                                fallback="images/placeholder.svg"
+                                alt="Gedung kampus Politeknik Pariwisata Indonesia"
+                                class="aspect-[4/5] w-full object-cover" />
+                            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#081627]/90 via-[#081627]/40 to-transparent p-6 pt-16 text-white">
+                                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8C878]">Kampus Nusa Dua, Bali</p>
+                                <p class="mt-1.5 font-display text-lg font-bold leading-snug">Lingkungan belajar terpadu dengan Teaching Hotel dan laboratorium praktik.</p>
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                    <div class="absolute -bottom-6 -left-4 hidden rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-card sm:block lg:-left-8">
+                    <div class="mt-6 inline-flex max-w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-card">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F2A44] text-[#E8C878]">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0F2A44] text-[#E8C878]">
                                 <x-icon name="award" class="h-5 w-5" />
                             </span>
                             <div>

@@ -20,7 +20,7 @@
             ['label' => 'PMB', 'url' => null],
         ]"
     >
-        <x-button :href="$linkPmb" target="_blank" variant="gold" size="lg" icon-right="arrow-up-right">Daftar Online</x-button>
+        <x-button :href="$linkPmb" variant="gold" size="lg" icon-right="arrow-right">Daftar Online</x-button>
         <x-button :href="$brosurUrl" target="_blank" variant="outline-light" size="lg" icon="download">Unduh Brosur</x-button>
     </x-page-header>
 
@@ -226,7 +226,7 @@
             </ol>
 
             <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <x-button :href="$linkPmb" target="_blank" variant="navy" icon-right="arrow-up-right">Mulai Daftar Online</x-button>
+                <x-button :href="$linkPmb" variant="navy" icon-right="arrow-right">Mulai Daftar Online</x-button>
                 <x-button :href="$brosurUrl" target="_blank" variant="outline" icon="download">Unduh Panduan Pendaftaran</x-button>
             </div>
         </div>
@@ -414,11 +414,11 @@
                             Siap Menjadi Bagian dari Generasi Keramahan Global?
                         </h2>
                         <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
-                            Lengkapi pendaftaran Anda sekarang melalui portal PMB resmi. Proses cepat, transparan, dan dapat dilakukan dari mana saja.
+                            Lengkapi pendaftaran Anda sekarang melalui formulir pendaftaran online di situs ini. Proses cepat, transparan, dan dapat dilakukan dari mana saja.
                         </p>
 
                         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-                            <x-button :href="$linkPmb" target="_blank" variant="gold" size="lg" icon-right="arrow-up-right">Daftar Online Sekarang</x-button>
+                            <x-button :href="$linkPmb" variant="gold" size="lg" icon-right="arrow-right">Daftar Online Sekarang</x-button>
                             <x-button :href="$waKonsultasi" target="_blank" variant="outline-light" size="lg" icon="whatsapp">Konsultasi via WhatsApp</x-button>
                         </div>
                     </div>
