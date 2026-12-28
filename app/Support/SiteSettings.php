@@ -40,6 +40,7 @@ class SiteSettings
             'instagram_url' => 'https://www.instagram.com/',
             'facebook_url' => 'https://www.facebook.com/',
             'youtube_url' => 'https://www.youtube.com/',
+            'foto_direktur' => '',
             'nama_direktur' => 'Dr. I Wayan Adi Suarta, M.Par.',
             'jabatan_direktur' => 'Direktur Politeknik Pariwisata Indonesia',
             'sejarah' => "Politeknik Pariwisata Indonesia berdiri pada tahun 1992 sebagai jawaban atas kebutuhan tenaga kerja vokasi yang kompeten di sektor perhotelan, pariwisata, dan kuliner. Berawal dari satu program diklat perhotelan, kampus kami tumbuh menjadi institusi pendidikan tinggi vokasi yang dipercaya industri nasional maupun internasional.\n\nDengan dukungan Teaching Hotel, dapur praktik berstandar HACCP, dan kemitraan dengan puluhan hotel bintang lima serta maskapai penerbangan, kami menghadirkan pengalaman belajar yang nyata: belajar di kampus, berpraktik di industri, dan siap berkarya secara global.\n\nHingga hari ini, lebih dari 12.000 alumni telah berkarier di berbagai destinasi wisata dunia, membawa nama baik pariwisata Indonesia.",

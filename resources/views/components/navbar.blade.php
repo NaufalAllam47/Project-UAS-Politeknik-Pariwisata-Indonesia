@@ -44,7 +44,9 @@
         </div>
 
         <div class="flex items-center gap-2 xl:hidden">
-            <x-button :href="route('pmb')" variant="gold" size="sm" icon="graduation-cap" class="hidden px-4 sm:inline-flex">Daftar PMB</x-button>
+            <div class="hidden sm:block lg:hidden">
+                <x-button :href="route('pmb')" variant="gold" size="sm" icon="graduation-cap" class="px-4">Daftar PMB</x-button>
+            </div>
 
             <button type="button"
                 @click="open = ! open"

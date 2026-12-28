@@ -12,7 +12,7 @@
         $val = static fn (string $key, string $default = '') => old($key, $settings[$key] ?? $default);
     @endphp
 
-    <form action="{{ route('admin.pengaturan.update') }}" method="POST" class="space-y-6">
+    <form action="{{ route('admin.pengaturan.update') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
         @method('PUT')
 
@@ -182,6 +182,30 @@
             </div>
 
             <div class="grid gap-5 sm:grid-cols-2">
+                <div class="sm:col-span-2">
+                    <label for="foto_direktur" class="field-label">Foto Direktur</label>
+
+                    @if (filled($settings['foto_direktur'] ?? null))
+                        <div class="mb-3 flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                            <x-img :src="$settings['foto_direktur']" alt="Foto {{ $settings['nama_direktur'] ?? 'Direktur' }}" fallback="images/placeholder-director.svg" class="h-24 w-20 rounded-lg object-cover ring-1 ring-slate-200" />
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-slate-700">Foto direktur saat ini</p>
+                                <p class="mt-0.5 truncate text-[0.7rem] text-slate-400">{{ $settings['foto_direktur'] }}</p>
+                                <label class="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-red-600">
+                                    <input type="checkbox" name="hapus_foto_direktur" value="1" @checked(old('hapus_foto_direktur')) class="h-3.5 w-3.5 rounded border-slate-300 accent-red-600">
+                                    Hapus foto direktur ini
+                                </label>
+                            </div>
+                        </div>
+                    @endif
+
+                    <input id="foto_direktur" name="foto_direktur" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        @class(['block w-full cursor-pointer rounded-xl border border-slate-300 bg-white text-sm text-slate-600 file:mr-4 file:border-0 file:bg-[#FBF4E4] file:px-4 file:py-3 file:text-sm file:font-semibold file:text-[#0F2A44] hover:file:bg-[#FFEFD6]', 'border-red-400' => $errors->has('foto_direktur')])>
+                    <p class="mt-1.5 text-xs text-slate-400">Format JPG, PNG, atau WebP. Maksimal 2 MB. Biarkan kosong untuk mempertahankan foto saat ini.</p>
+                    <x-admin.form-errors name="foto_direktur" />
+                    <x-admin.form-errors name="hapus_foto_direktur" />
+                </div>
+
                 <div>
                     <label for="nama_direktur" class="field-label">Nama Direktur</label>
                     <input id="nama_direktur" name="nama_direktur" type="text" value="{{ $val('nama_direktur') }}" maxlength="150"

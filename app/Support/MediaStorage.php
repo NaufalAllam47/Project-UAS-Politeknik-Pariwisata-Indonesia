@@ -27,6 +27,7 @@ class MediaStorage
         'uploads/galeri/video',
         'uploads/mitra',
         'uploads/brosur',
+        'uploads/pengaturan',
     ];
 
     /**

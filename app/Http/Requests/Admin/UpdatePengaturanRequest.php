@@ -15,6 +15,7 @@ class UpdatePengaturanRequest extends FormRequest
     {
         $this->merge([
             'email_resmi' => filled($this->input('email_resmi')) ? mb_strtolower(trim((string) $this->input('email_resmi'))) : null,
+            'hapus_foto_direktur' => $this->boolean('hapus_foto_direktur'),
         ]);
     }
 
@@ -23,6 +24,8 @@ class UpdatePengaturanRequest extends FormRequest
      */
     public function rules(): array
     {
+        $upload = config('portal.upload');
+
         return [
             'site_name' => ['required', 'string', 'max:100'],
             'site_short_name' => ['nullable', 'string', 'max:50'],
@@ -41,6 +44,14 @@ class UpdatePengaturanRequest extends FormRequest
             'facebook_url' => ['nullable', 'string', 'max:255', 'url:http,https'],
             'youtube_url' => ['nullable', 'string', 'max:255', 'url:http,https'],
 
+            'foto_direktur' => [
+                'nullable',
+                'file',
+                'max:' . $upload['image_max_kb'],
+                'mimes:' . $upload['image_mimes'],
+                'mimetypes:' . $upload['image_mimetypes'],
+            ],
+            'hapus_foto_direktur' => ['boolean'],
             'nama_direktur' => ['nullable', 'string', 'max:150'],
             'jabatan_direktur' => ['nullable', 'string', 'max:150'],
             'sejarah' => ['nullable', 'string', 'max:20000'],
@@ -70,6 +81,8 @@ class UpdatePengaturanRequest extends FormRequest
             'instagram_url' => 'URL Instagram',
             'facebook_url' => 'URL Facebook',
             'youtube_url' => 'URL YouTube',
+            'foto_direktur' => 'foto direktur',
+            'hapus_foto_direktur' => 'hapus foto direktur',
             'nama_direktur' => 'nama direktur',
             'jabatan_direktur' => 'jabatan direktur',
             'sejarah' => 'sejarah kampus',

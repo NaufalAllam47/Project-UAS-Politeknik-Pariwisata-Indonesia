@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdatePengaturanRequest;
 use App\Models\Pengaturan;
+use App\Support\MediaStorage;
 use App\Support\SiteSettings;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -22,6 +23,17 @@ class PengaturanController extends Controller
     {
         $validated = $request->validated();
 
+        $fotoLama = (string) (SiteSettings::all()['foto_direktur'] ?? '');
+        $fotoBaru = null;
+
+        if ($request->hasFile('foto_direktur')) {
+            $fotoBaru = MediaStorage::store($request->file('foto_direktur'), 'uploads/pengaturan');
+        } elseif ($request->boolean('hapus_foto_direktur')) {
+            $fotoBaru = '';
+        }
+
+        unset($validated['foto_direktur'], $validated['hapus_foto_direktur']);
+
         foreach (array_keys(SiteSettings::defaults()) as $kunci) {
             if (! array_key_exists($kunci, $validated)) {
                 continue;
@@ -31,6 +43,17 @@ class PengaturanController extends Controller
                 ['kunci' => $kunci],
                 ['nilai' => (string) ($validated[$kunci] ?? '')]
             );
+        }
+
+        if ($fotoBaru !== null) {
+            Pengaturan::query()->updateOrCreate(
+                ['kunci' => 'foto_direktur'],
+                ['nilai' => $fotoBaru]
+            );
+
+            if ($fotoLama !== '' && $fotoLama !== $fotoBaru) {
+                MediaStorage::delete($fotoLama);
+            }
         }
 
         SiteSettings::flush();

@@ -36,15 +36,15 @@
 
                     <div class="mt-9 grid grid-cols-3 gap-4 border-t border-slate-200 pt-7">
                         <div>
-                            <p class="font-display text-3xl font-bold text-[#0F2A44]">1992</p>
+                            <p class="font-display text-2xl font-bold text-[#0F2A44] sm:text-3xl">1992</p>
                             <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Tahun Berdiri</p>
                         </div>
                         <div>
-                            <p class="font-display text-3xl font-bold text-[#0F2A44]">12.000+</p>
+                            <p class="font-display text-2xl font-bold text-[#0F2A44] sm:text-3xl">12.000+</p>
                             <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Alumni Global</p>
                         </div>
                         <div>
-                            <p class="font-display text-3xl font-bold text-[#0F2A44]">Unggul</p>
+                            <p class="font-display text-2xl font-bold text-[#0F2A44] sm:text-3xl">Unggul</p>
                             <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Akreditasi BAN-PT</p>
                         </div>
                     </div>

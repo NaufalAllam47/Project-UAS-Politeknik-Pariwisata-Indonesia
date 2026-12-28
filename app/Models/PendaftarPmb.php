@@ -80,8 +80,9 @@ class PendaftarPmb extends Model
     {
         $prefix = 'PMB-' . now()->format('Y') . '-';
 
+        // Pencarian prefix portabel untuk MySQL/MariaDB dan PostgreSQL (LIKE peka huruf besar/kecil di PostgreSQL).
         $last = self::query()
-            ->where('nomor_pendaftaran', 'like', $prefix . '%')
+            ->whereRaw('LOWER(nomor_pendaftaran) LIKE ?', [mb_strtolower($prefix) . '%'])
             ->orderByDesc('nomor_pendaftaran')
             ->value('nomor_pendaftaran');
 
@@ -118,7 +119,7 @@ class PendaftarPmb extends Model
             return $query;
         }
 
-        $like = '%' . strtolower($term) . '%';
+        $like = '%' . mb_strtolower($term) . '%';
 
         return $query->where(function (Builder $query) use ($like): void {
             foreach (['nomor_pendaftaran', 'nama_lengkap', 'nik', 'email', 'no_hp', 'asal_sekolah'] as $column) {

@@ -235,8 +235,8 @@
     {{-- ================= SYARAT & BIAYA ================= --}}
     <section class="section-space bg-[#F8FAFC]" aria-labelledby="judul-syarat-biaya">
         <div class="container-page">
-            <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
-                <div class="lg:col-span-5">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+                <div class="min-w-0 lg:col-span-5">
                     <div class="flex h-full flex-col rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm sm:p-8">
                         <div class="flex items-center gap-3">
                             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0F2A44] text-[#E8C878]">
@@ -274,7 +274,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-7">
+                <div class="min-w-0 lg:col-span-7">
                     <div class="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
                         <div class="flex flex-col gap-2 border-b border-slate-200 bg-slate-50/70 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
                             <div class="flex items-center gap-3">
