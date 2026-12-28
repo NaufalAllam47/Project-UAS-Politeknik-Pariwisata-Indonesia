@@ -1,5 +1,14 @@
 <?php
 
+$s3Url = env('AWS_URL');
+$s3Bucket = env('AWS_BUCKET');
+
+// URL publik Supabase Storage memuat nama bucket, jadi gunakan bucket tersebut
+// agar URL yang dihasilkan selalu cocok dengan lokasi berkas yang diunggah.
+if (is_string($s3Url) && preg_match('#^https?://[^/]+/storage/v1/object/public/([^/?]+)#', $s3Url, $matches)) {
+    $s3Bucket = rawurldecode($matches[1]);
+}
+
 return [
 
     /*
@@ -52,10 +61,13 @@ return [
             'key' => env('AWS_ACCESS_KEY_ID'),
             'secret' => env('AWS_SECRET_ACCESS_KEY'),
             'region' => env('AWS_DEFAULT_REGION'),
-            'bucket' => env('AWS_BUCKET'),
-            'url' => env('AWS_URL'),
+            'bucket' => $s3Bucket,
+            'url' => $s3Url,
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'http' => [
+                'verify' => env('AWS_VERIFY_SSL', true),
+            ],
             'throw' => false,
             'report' => false,
         ],

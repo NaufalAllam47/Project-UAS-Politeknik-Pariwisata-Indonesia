@@ -31,6 +31,10 @@ class Media
 
         $path = ltrim($path, '/');
 
+        if (str_starts_with($path, 'uploads/')) {
+            return MediaStorage::url($path);
+        }
+
         if (str_starts_with($path, 'images/')
             || str_starts_with($path, 'assets/')
             || str_starts_with($path, 'storage/')

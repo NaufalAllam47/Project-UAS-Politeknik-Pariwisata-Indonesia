@@ -31,7 +31,31 @@ class MediaStorage
     ];
 
     /**
-     * Simpan berkas unggahan dan kembalikan path relatif terhadap disk public.
+     * Disk aktif untuk media unggahan CMS.
+     */
+    public static function disk(): string
+    {
+        $disk = (string) config('portal.upload.disk', 'public');
+
+        return $disk === 's3' ? 's3' : 'public';
+    }
+
+    /**
+     * URL publik untuk path media unggahan CMS.
+     */
+    public static function url(string $path): string
+    {
+        $path = ltrim(trim($path), '/');
+
+        if (self::disk() === 's3') {
+            return Storage::disk('s3')->url($path);
+        }
+
+        return asset('storage/' . $path);
+    }
+
+    /**
+     * Simpan berkas unggahan dan kembalikan path relatif terhadap disk media.
      */
     public static function store(UploadedFile $file, string $directory): string
     {
@@ -41,7 +65,7 @@ class MediaStorage
             throw new InvalidArgumentException('Direktori unggahan tidak diizinkan: ' . $directory);
         }
 
-        $path = $file->store($directory, 'public');
+        $path = $file->store($directory, self::disk());
 
         if (! is_string($path) || $path === '') {
             throw new RuntimeException('Berkas gagal disimpan ke penyimpanan media.');
@@ -65,6 +89,6 @@ class MediaStorage
             return;
         }
 
-        Storage::disk('public')->delete($path);
+        Storage::disk(self::disk())->delete($path);
     }
 }

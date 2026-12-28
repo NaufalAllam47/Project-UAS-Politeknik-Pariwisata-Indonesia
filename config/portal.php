@@ -35,6 +35,13 @@ return [
     */
 
     'upload' => [
+        // Disk penyimpanan media CMS: "s3" (S3-compatible/Supabase Storage)
+        // bila kredensial AWS tersedia, atau "public" (storage:link) untuk lokal.
+        'disk' => env('MEDIA_DISK') ?: (
+            env('APP_ENV') === 'testing'
+                ? 'public'
+                : (env('AWS_ACCESS_KEY_ID') && env('AWS_SECRET_ACCESS_KEY') && (env('AWS_BUCKET') || env('AWS_URL')) ? 's3' : 'public')
+        ),
         'image_mimes' => 'jpg,jpeg,png,webp',
         'image_mimetypes' => 'image/jpeg,image/png,image/webp',
         'image_max_kb' => 2048,
