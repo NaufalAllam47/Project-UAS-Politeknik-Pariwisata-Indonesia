@@ -6,7 +6,7 @@
 
 @section('content')
     @php
-        $heroImage = 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80';
+        $heroImage = 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=80';
         $homeGallery = $galleries->values();
         $gallerySpans = [
             0 => 'col-span-2 row-span-2',
