@@ -52,7 +52,6 @@
 
                 <div class="lg:col-span-5">
                     <div class="relative">
-                        <div class="absolute -right-4 -top-4 h-full w-full rounded-[2rem] border-2 border-[#C89B3C]/40" aria-hidden="true"></div>
                         <figure class="relative overflow-hidden rounded-[2rem] bg-slate-100 shadow-soft">
                             <x-img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80"
                                 fallback="images/placeholder.svg"
