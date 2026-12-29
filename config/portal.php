@@ -57,6 +57,10 @@ return [
                 return $value === '' ? null : $value;
             };
 
+            $envFirst = static function (string $key) use ($clean): ?string {
+                return $clean(env($key)) ?? $clean(env('AWS_' . substr($key, 3)));
+            };
+
             $forced = $clean(env('MEDIA_DISK'));
 
             if ($forced !== null) {
@@ -67,9 +71,9 @@ return [
                 return 'public';
             }
 
-            $hasKey = $clean(env('AWS_ACCESS_KEY_ID')) !== null;
-            $hasSecret = $clean(env('AWS_SECRET_ACCESS_KEY')) !== null;
-            $hasTarget = $clean(env('AWS_BUCKET')) !== null || $clean(env('AWS_URL')) !== null;
+            $hasKey = $envFirst('S3_ACCESS_KEY_ID') !== null;
+            $hasSecret = $envFirst('S3_SECRET_ACCESS_KEY') !== null;
+            $hasTarget = $envFirst('S3_BUCKET') !== null || $envFirst('S3_URL') !== null;
 
             return ($hasKey && $hasSecret && $hasTarget) ? 's3' : 'public';
         })(),

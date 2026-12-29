@@ -1,24 +1,38 @@
 <?php
 
 $s3Env = static function (string $key) {
-    $value = env($key);
-
-    if ($value === null) {
-        return null;
-    }
-
-    $value = trim((string) $value);
-
-    if (strlen($value) >= 2) {
-        $first = $value[0];
-        $last = $value[strlen($value) - 1];
-
-        if (($first === '"' && $last === '"') || ($first === "'" && $last === "'")) {
-            $value = substr($value, 1, -1);
+    $clean = static function ($value): ?string {
+        if ($value === null) {
+            return null;
         }
+
+        $value = trim((string) $value);
+
+        if (strlen($value) >= 2) {
+            $first = $value[0];
+            $last = $value[strlen($value) - 1];
+
+            if (($first === '"' && $last === '"') || ($first === "'" && $last === "'")) {
+                $value = substr($value, 1, -1);
+            }
+        }
+
+        return $value === '' ? null : $value;
+    };
+
+    // Utamakan nama S3_* (tidak bentrok dengan env bawaan platform/Vercel),
+    // lalu fallback ke AWS_* untuk kompatibilitas.
+    $value = $clean(env($key));
+
+    if ($value !== null) {
+        return $value;
     }
 
-    return $value === '' ? null : $value;
+    if (str_starts_with($key, 'S3_')) {
+        return $clean(env('AWS_' . substr($key, 3)));
+    }
+
+    return null;
 };
 
 $s3Bool = static function ($value, bool $default = false): bool {
@@ -35,15 +49,17 @@ $s3Bool = static function ($value, bool $default = false): bool {
     return $parsed ?? $default;
 };
 
-$s3Url = $s3Env('AWS_URL');
+$s3KeyId = $s3Env('S3_ACCESS_KEY_ID');
+$s3Secret = $s3Env('S3_SECRET_ACCESS_KEY');
+$s3Url = $s3Env('S3_URL');
 $s3Url = $s3Url !== null ? rtrim($s3Url, '/') : null;
-$s3Bucket = $s3Env('AWS_BUCKET');
-$s3Endpoint = $s3Env('AWS_ENDPOINT');
+$s3Bucket = $s3Env('S3_BUCKET');
+$s3Endpoint = $s3Env('S3_ENDPOINT');
 $s3Endpoint = $s3Endpoint !== null ? rtrim($s3Endpoint, '/') : null;
-$s3Region = $s3Env('AWS_DEFAULT_REGION') ?: 'ap-southeast-1';
-$s3PathStyle = $s3Bool($s3Env('AWS_USE_PATH_STYLE_ENDPOINT'), false);
+$s3Region = $s3Env('S3_DEFAULT_REGION') ?: 'ap-southeast-1';
+$s3PathStyle = $s3Bool($s3Env('S3_USE_PATH_STYLE_ENDPOINT'), false);
 
-$s3Verify = $s3Env('AWS_VERIFY_SSL');
+$s3Verify = $s3Env('S3_VERIFY_SSL');
 if ($s3Verify === null) {
     $s3Verify = true;
 } elseif (filter_var($s3Verify, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) !== null) {
@@ -108,8 +124,8 @@ return [
 
         's3' => [
             'driver' => 's3',
-            'key' => $s3Env('AWS_ACCESS_KEY_ID'),
-            'secret' => $s3Env('AWS_SECRET_ACCESS_KEY'),
+            'key' => $s3KeyId,
+            'secret' => $s3Secret,
             'region' => $s3Region,
             'bucket' => $s3Bucket,
             'url' => $s3Url,

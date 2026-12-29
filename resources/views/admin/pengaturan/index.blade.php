@@ -18,12 +18,12 @@
         );
         $mediaChecks = [
             'Disk aktif' => $mediaDisk,
-            'AWS_ACCESS_KEY_ID' => filled(config('filesystems.disks.s3.key')) ? 'terbaca' : 'KOSONG',
-            'AWS_SECRET_ACCESS_KEY' => filled(config('filesystems.disks.s3.secret')) ? 'terbaca' : 'KOSONG',
-            'AWS_DEFAULT_REGION' => config('filesystems.disks.s3.region') ?: 'KOSONG',
-            'AWS_BUCKET' => config('filesystems.disks.s3.bucket') ?: 'KOSONG',
-            'AWS_ENDPOINT' => config('filesystems.disks.s3.endpoint') ?: 'KOSONG',
-            'AWS_URL' => config('filesystems.disks.s3.url') ?: 'KOSONG',
+            'S3_ACCESS_KEY_ID / AWS_ACCESS_KEY_ID' => filled(config('filesystems.disks.s3.key')) ? 'terbaca' : 'KOSONG',
+            'S3_SECRET_ACCESS_KEY / AWS_SECRET_ACCESS_KEY' => filled(config('filesystems.disks.s3.secret')) ? 'terbaca' : 'KOSONG',
+            'S3_DEFAULT_REGION / AWS_DEFAULT_REGION' => config('filesystems.disks.s3.region') ?: 'KOSONG',
+            'S3_BUCKET / AWS_BUCKET' => config('filesystems.disks.s3.bucket') ?: 'KOSONG',
+            'S3_ENDPOINT / AWS_ENDPOINT' => config('filesystems.disks.s3.endpoint') ?: 'KOSONG',
+            'S3_URL / AWS_URL' => config('filesystems.disks.s3.url') ?: 'KOSONG',
             'Use path style' => config('filesystems.disks.s3.use_path_style_endpoint') ? 'ya' : 'tidak',
             'Verifikasi SSL' => config('filesystems.disks.s3.http.verify') === true ? 'sistem' : (config('filesystems.disks.s3.http.verify') === false ? 'nonaktif' : config('filesystems.disks.s3.http.verify')),
             'Config cache' => app()->configurationIsCached() ? 'AKTIF' : 'tidak',

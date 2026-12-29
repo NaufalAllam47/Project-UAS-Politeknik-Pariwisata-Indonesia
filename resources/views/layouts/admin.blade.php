@@ -203,12 +203,12 @@
                 @if (config('app.env') === 'production' && \App\Support\MediaStorage::disk() === 'public')
                     @php
                         $storageDiagnostics = [
-                            'AWS_ACCESS_KEY_ID' => filled(config('filesystems.disks.s3.key')) ? 'terbaca' : 'KOSONG',
-                            'AWS_SECRET_ACCESS_KEY' => filled(config('filesystems.disks.s3.secret')) ? 'terbaca' : 'KOSONG',
-                            'AWS_BUCKET' => config('filesystems.disks.s3.bucket') ?: 'KOSONG',
-                            'AWS_URL' => config('filesystems.disks.s3.url') ? 'terbaca' : 'KOSONG',
-                            'AWS_ENDPOINT' => config('filesystems.disks.s3.endpoint') ? 'terbaca' : 'KOSONG',
-                            'MEDIA_DISK' => config('portal.upload.disk') ?: 'otomatis',
+                            'S3_ACCESS_KEY_ID / AWS_ACCESS_KEY_ID' => filled(config('filesystems.disks.s3.key')) ? 'terbaca' : 'KOSONG',
+                            'S3_SECRET_ACCESS_KEY / AWS_SECRET_ACCESS_KEY' => filled(config('filesystems.disks.s3.secret')) ? 'terbaca' : 'KOSONG',
+                            'S3_BUCKET / AWS_BUCKET' => config('filesystems.disks.s3.bucket') ?: 'KOSONG',
+                            'S3_URL / AWS_URL' => config('filesystems.disks.s3.url') ? 'terbaca' : 'KOSONG',
+                            'S3_ENDPOINT / AWS_ENDPOINT' => config('filesystems.disks.s3.endpoint') ? 'terbaca' : 'KOSONG',
+                            'Disk efektif' => config('portal.upload.disk') ?: 'otomatis',
                             'APP_ENV' => config('app.env'),
                             'Config cache' => app()->configurationIsCached() ? 'AKTIF' : 'tidak',
                         ];
