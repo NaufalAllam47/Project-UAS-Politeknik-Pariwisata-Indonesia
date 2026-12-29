@@ -10,41 +10,7 @@
 
     @php
         $val = static fn (string $key, string $default = '') => old($key, $settings[$key] ?? $default);
-        $mediaDisk = \App\Support\MediaStorage::disk();
-        $mediaReady = $mediaDisk !== 's3' || (
-            filled(config('filesystems.disks.s3.key'))
-            && filled(config('filesystems.disks.s3.secret'))
-            && filled(config('filesystems.disks.s3.bucket'))
-        );
-        $mediaChecks = [
-            'Disk aktif' => $mediaDisk,
-            'S3_ACCESS_KEY_ID / AWS_ACCESS_KEY_ID' => filled(config('filesystems.disks.s3.key')) ? 'terbaca' : 'KOSONG',
-            'S3_SECRET_ACCESS_KEY / AWS_SECRET_ACCESS_KEY' => filled(config('filesystems.disks.s3.secret')) ? 'terbaca' : 'KOSONG',
-            'S3_DEFAULT_REGION / AWS_DEFAULT_REGION' => config('filesystems.disks.s3.region') ?: 'KOSONG',
-            'S3_BUCKET / AWS_BUCKET' => config('filesystems.disks.s3.bucket') ?: 'KOSONG',
-            'S3_ENDPOINT / AWS_ENDPOINT' => config('filesystems.disks.s3.endpoint') ?: 'KOSONG',
-            'S3_URL / AWS_URL' => config('filesystems.disks.s3.url') ?: 'KOSONG',
-            'Use path style' => config('filesystems.disks.s3.use_path_style_endpoint') ? 'ya' : 'tidak',
-            'Verifikasi SSL' => config('filesystems.disks.s3.http.verify') === true ? 'sistem' : (config('filesystems.disks.s3.http.verify') === false ? 'nonaktif' : config('filesystems.disks.s3.http.verify')),
-            'Config cache' => app()->configurationIsCached() ? 'AKTIF' : 'tidak',
-        ];
     @endphp
-
-    <div class="mb-6 rounded-2xl border {{ $mediaReady ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-red-200 bg-red-50 text-red-900' }} px-4 py-3.5 text-sm" role="status">
-        <div class="flex items-start gap-3">
-            <x-icon name="{{ $mediaReady ? 'check-circle' : 'info' }}" class="mt-0.5 h-5 w-5 shrink-0 {{ $mediaReady ? 'text-emerald-500' : 'text-red-500' }}" />
-            <div class="min-w-0">
-                <p class="font-semibold">
-                    {{ $mediaReady ? 'Penyimpanan media siap digunakan.' : 'Konfigurasi penyimpanan media belum lengkap.' }}
-                </p>
-                <ul class="mt-2 grid gap-x-6 gap-y-1 text-xs sm:grid-cols-2">
-                    @foreach ($mediaChecks as $key => $value)
-                        <li><span class="font-semibold">{{ $key }}</span>: {{ $value }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        </div>
-    </div>
 
     <form action="{{ route('admin.pengaturan.update') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
