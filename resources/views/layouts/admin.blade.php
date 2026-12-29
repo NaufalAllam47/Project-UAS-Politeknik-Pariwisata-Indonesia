@@ -201,15 +201,32 @@
                 <x-admin.form-errors />
 
                 @if (config('app.env') === 'production' && \App\Support\MediaStorage::disk() === 'public')
+                    @php
+                        $storageDiagnostics = [
+                            'AWS_ACCESS_KEY_ID' => filled(config('filesystems.disks.s3.key')) ? 'terbaca' : 'KOSONG',
+                            'AWS_SECRET_ACCESS_KEY' => filled(config('filesystems.disks.s3.secret')) ? 'terbaca' : 'KOSONG',
+                            'AWS_BUCKET' => config('filesystems.disks.s3.bucket') ?: 'KOSONG',
+                            'AWS_URL' => config('filesystems.disks.s3.url') ? 'terbaca' : 'KOSONG',
+                            'AWS_ENDPOINT' => config('filesystems.disks.s3.endpoint') ? 'terbaca' : 'KOSONG',
+                            'MEDIA_DISK' => config('portal.upload.disk') ?: 'otomatis',
+                            'APP_ENV' => config('app.env'),
+                            'Config cache' => app()->configurationIsCached() ? 'AKTIF' : 'tidak',
+                        ];
+                    @endphp
                     <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-sm text-amber-900" role="alert">
                         <x-icon name="info" class="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
-                        <p class="leading-relaxed">
-                            <strong>Penyimpanan media masih lokal.</strong>
-                            Jika situs berjalan di Vercel/serverless, unggahan foto/file akan hilang setelah redeploy.
-                            Atur environment variable <code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code>,
-                            <code>AWS_DEFAULT_REGION</code>, <code>AWS_ENDPOINT</code>, <code>AWS_BUCKET</code>,
-                            <code>AWS_URL</code>, dan <code>AWS_USE_PATH_STYLE_ENDPOINT=true</code> di Vercel, lalu redeploy.
-                        </p>
+                        <div class="leading-relaxed">
+                            <p>
+                                <strong>Penyimpanan media masih lokal.</strong>
+                                Jika situs berjalan di Vercel/serverless, unggahan foto/file akan hilang setelah redeploy.
+                                Atur environment variable S3 di Vercel (lingkungan <strong>Production</strong>), lalu redeploy.
+                            </p>
+                            <ul class="mt-2 grid gap-x-6 gap-y-1 text-xs sm:grid-cols-2">
+                                @foreach ($storageDiagnostics as $key => $value)
+                                    <li><code class="font-semibold">{{ $key }}</code>: {{ $value }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
                     </div>
                 @endif
 
