@@ -3,7 +3,6 @@
 namespace App\Support;
 
 use App\Models\Pengaturan;
-use Illuminate\Support\Facades\Schema;
 use Throwable;
 
 class SiteSettings
@@ -64,7 +63,7 @@ class SiteSettings
         $values = [];
 
         try {
-            if (Schema::hasTable('pengaturans')) {
+            if (SchemaCache::hasTable('pengaturans')) {
                 $values = Pengaturan::query()->pluck('nilai', 'kunci')->all();
             }
         } catch (Throwable $e) {

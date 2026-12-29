@@ -4,7 +4,6 @@ namespace App\Support;
 
 use App\Models\ProgramStudi;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Schema;
 use Throwable;
 
 class Navigation
@@ -30,7 +29,7 @@ class Navigation
         }
 
         try {
-            if (Schema::hasTable('program_studis')) {
+            if (SchemaCache::hasTable('program_studis')) {
                 self::$prodis = ProgramStudi::query()
                     ->where('is_active', true)
                     ->orderBy('nama')

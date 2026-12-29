@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Schema;
+use App\Support\SchemaCache;
 
 abstract class Controller
 {
@@ -11,12 +11,6 @@ abstract class Controller
      */
     protected function hasTable(string $table): bool
     {
-        try {
-            return Schema::hasTable($table);
-        } catch (\Throwable $e) {
-            report($e);
-
-            return false;
-        }
+        return SchemaCache::hasTable($table);
     }
 }

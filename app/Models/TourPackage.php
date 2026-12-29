@@ -3,12 +3,12 @@
 namespace App\Models;
 
 use App\Support\DemoContent;
+use App\Support\SchemaCache;
 use App\Support\Slug;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Schema;
 
 class TourPackage extends Model
 {
@@ -90,7 +90,7 @@ class TourPackage extends Model
 
     public function resolveRouteBinding($value, $field = null)
     {
-        if (! Schema::hasTable($this->getTable())) {
+        if (! SchemaCache::hasTable($this->getTable())) {
             return DemoContent::findTourPackage((string) $value);
         }
 

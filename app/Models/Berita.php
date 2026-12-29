@@ -3,11 +3,11 @@
 namespace App\Models;
 
 use App\Support\DemoContent;
+use App\Support\SchemaCache;
 use App\Support\Slug;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Schema;
 
 class Berita extends Model
 {
@@ -96,7 +96,7 @@ class Berita extends Model
 
     public function resolveRouteBinding($value, $field = null)
     {
-        if (! Schema::hasTable($this->getTable())) {
+        if (! SchemaCache::hasTable($this->getTable())) {
             return DemoContent::findBerita((string) $value);
         }
 
