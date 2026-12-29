@@ -150,8 +150,7 @@
             <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
                 <div class="order-2 lg:order-1 lg:col-span-5">
                     <figure class="relative mx-auto max-w-md">
-                        <div class="absolute -left-4 -top-4 h-full w-full rounded-[2rem] bg-[#0F2A44]" aria-hidden="true"></div>
-                        <div class="relative overflow-hidden rounded-[2rem] border-4 border-white bg-[#0F2A44] shadow-soft">
+                        <div class="relative overflow-hidden rounded-[2rem] border-4 border-white shadow-soft">
                             <x-img src="{{ $settings['foto_direktur'] ?? null }}"
                                 fallback="images/placeholder-director.svg"
                                 alt="Foto resmi {{ $settings['nama_direktur'] ?? 'Direktur Politeknik Pariwisata Indonesia' }}"
