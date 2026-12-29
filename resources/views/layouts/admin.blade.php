@@ -200,6 +200,19 @@
 
                 <x-admin.form-errors />
 
+                @if (config('app.env') === 'production' && \App\Support\MediaStorage::disk() === 'public')
+                    <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-sm text-amber-900" role="alert">
+                        <x-icon name="info" class="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+                        <p class="leading-relaxed">
+                            <strong>Penyimpanan media masih lokal.</strong>
+                            Jika situs berjalan di Vercel/serverless, unggahan foto/file akan hilang setelah redeploy.
+                            Atur environment variable <code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code>,
+                            <code>AWS_DEFAULT_REGION</code>, <code>AWS_ENDPOINT</code>, <code>AWS_BUCKET</code>,
+                            <code>AWS_URL</code>, dan <code>AWS_USE_PATH_STYLE_ENDPOINT=true</code> di Vercel, lalu redeploy.
+                        </p>
+                    </div>
+                @endif
+
                 @yield('content')
             </div>
         </main>
