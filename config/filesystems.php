@@ -118,7 +118,7 @@ return [
             'http' => [
                 'verify' => $s3Verify,
             ],
-            'throw' => false,
+            'throw' => true,
             'report' => false,
         ],
 

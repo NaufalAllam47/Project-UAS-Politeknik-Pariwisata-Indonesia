@@ -6,6 +6,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use InvalidArgumentException;
 use RuntimeException;
+use Throwable;
 
 /**
  * Penyimpanan media unggahan admin pada disk "public" (storage/app/public).
@@ -65,10 +66,25 @@ class MediaStorage
             throw new InvalidArgumentException('Direktori unggahan tidak diizinkan: ' . $directory);
         }
 
-        $path = $file->store($directory, self::disk());
+        try {
+            $path = $file->store($directory, self::disk());
+        } catch (Throwable $e) {
+            $reason = $e->getMessage();
+            $previous = $e->getPrevious();
+
+            if ($previous && $previous->getMessage() !== '' && $previous->getMessage() !== $reason) {
+                $reason .= ' | ' . $previous->getMessage();
+            }
+
+            throw new RuntimeException(
+                'Gagal mengunggah ke penyimpanan media (' . self::disk() . '): ' . $reason,
+                0,
+                $e
+            );
+        }
 
         if (! is_string($path) || $path === '') {
-            throw new RuntimeException('Berkas gagal disimpan ke penyimpanan media.');
+            throw new RuntimeException('Berkas gagal disimpan ke penyimpanan media (' . self::disk() . ').');
         }
 
         return $path;

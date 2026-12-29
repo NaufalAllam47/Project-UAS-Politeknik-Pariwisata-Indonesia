@@ -20,10 +20,13 @@
             'Disk aktif' => $mediaDisk,
             'AWS_ACCESS_KEY_ID' => filled(config('filesystems.disks.s3.key')) ? 'terbaca' : 'KOSONG',
             'AWS_SECRET_ACCESS_KEY' => filled(config('filesystems.disks.s3.secret')) ? 'terbaca' : 'KOSONG',
+            'AWS_DEFAULT_REGION' => config('filesystems.disks.s3.region') ?: 'KOSONG',
             'AWS_BUCKET' => config('filesystems.disks.s3.bucket') ?: 'KOSONG',
-            'AWS_ENDPOINT' => config('filesystems.disks.s3.endpoint') ? 'terbaca' : 'KOSONG',
-            'AWS_URL' => config('filesystems.disks.s3.url') ? 'terbaca' : 'KOSONG',
+            'AWS_ENDPOINT' => config('filesystems.disks.s3.endpoint') ?: 'KOSONG',
+            'AWS_URL' => config('filesystems.disks.s3.url') ?: 'KOSONG',
             'Use path style' => config('filesystems.disks.s3.use_path_style_endpoint') ? 'ya' : 'tidak',
+            'Verifikasi SSL' => config('filesystems.disks.s3.http.verify') === true ? 'sistem' : (config('filesystems.disks.s3.http.verify') === false ? 'nonaktif' : config('filesystems.disks.s3.http.verify')),
+            'Config cache' => app()->configurationIsCached() ? 'AKTIF' : 'tidak',
         ];
     @endphp
 
