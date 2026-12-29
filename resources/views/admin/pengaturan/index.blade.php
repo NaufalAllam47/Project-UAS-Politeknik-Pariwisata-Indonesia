@@ -10,7 +10,38 @@
 
     @php
         $val = static fn (string $key, string $default = '') => old($key, $settings[$key] ?? $default);
+        $mediaDisk = \App\Support\MediaStorage::disk();
+        $mediaReady = $mediaDisk !== 's3' || (
+            filled(config('filesystems.disks.s3.key'))
+            && filled(config('filesystems.disks.s3.secret'))
+            && filled(config('filesystems.disks.s3.bucket'))
+        );
+        $mediaChecks = [
+            'Disk aktif' => $mediaDisk,
+            'AWS_ACCESS_KEY_ID' => filled(config('filesystems.disks.s3.key')) ? 'terbaca' : 'KOSONG',
+            'AWS_SECRET_ACCESS_KEY' => filled(config('filesystems.disks.s3.secret')) ? 'terbaca' : 'KOSONG',
+            'AWS_BUCKET' => config('filesystems.disks.s3.bucket') ?: 'KOSONG',
+            'AWS_ENDPOINT' => config('filesystems.disks.s3.endpoint') ? 'terbaca' : 'KOSONG',
+            'AWS_URL' => config('filesystems.disks.s3.url') ? 'terbaca' : 'KOSONG',
+            'Use path style' => config('filesystems.disks.s3.use_path_style_endpoint') ? 'ya' : 'tidak',
+        ];
     @endphp
+
+    <div class="mb-6 rounded-2xl border {{ $mediaReady ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-red-200 bg-red-50 text-red-900' }} px-4 py-3.5 text-sm" role="status">
+        <div class="flex items-start gap-3">
+            <x-icon name="{{ $mediaReady ? 'check-circle' : 'info' }}" class="mt-0.5 h-5 w-5 shrink-0 {{ $mediaReady ? 'text-emerald-500' : 'text-red-500' }}" />
+            <div class="min-w-0">
+                <p class="font-semibold">
+                    {{ $mediaReady ? 'Penyimpanan media siap digunakan.' : 'Konfigurasi penyimpanan media belum lengkap.' }}
+                </p>
+                <ul class="mt-2 grid gap-x-6 gap-y-1 text-xs sm:grid-cols-2">
+                    @foreach ($mediaChecks as $key => $value)
+                        <li><span class="font-semibold">{{ $key }}</span>: {{ $value }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    </div>
 
     <form action="{{ route('admin.pengaturan.update') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf

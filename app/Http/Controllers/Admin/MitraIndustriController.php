@@ -9,6 +9,7 @@ use App\Support\MediaStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Throwable;
 
 class MitraIndustriController extends Controller
 {
@@ -38,7 +39,15 @@ class MitraIndustriController extends Controller
         unset($data['logo'], $data['hapus_logo']);
 
         if ($request->hasFile('logo')) {
-            $data['logo_path'] = MediaStorage::store($request->file('logo'), 'uploads/mitra');
+            try {
+                $data['logo_path'] = MediaStorage::store($request->file('logo'), 'uploads/mitra');
+            } catch (Throwable $e) {
+                report($e);
+
+                return back()->withInput()->withErrors([
+                    'logo' => 'Logo gagal diunggah ke penyimpanan media: ' . $e->getMessage(),
+                ]);
+            }
         }
 
         MitraIndustri::query()->create($data);
@@ -61,7 +70,16 @@ class MitraIndustriController extends Controller
         $oldLogo = $mitraIndustri->logo_path;
 
         if ($request->hasFile('logo')) {
-            $data['logo_path'] = MediaStorage::store($request->file('logo'), 'uploads/mitra');
+            try {
+                $data['logo_path'] = MediaStorage::store($request->file('logo'), 'uploads/mitra');
+            } catch (Throwable $e) {
+                report($e);
+
+                return back()->withInput()->withErrors([
+                    'logo' => 'Logo gagal diunggah ke penyimpanan media: ' . $e->getMessage(),
+                ]);
+            }
+
             MediaStorage::delete($oldLogo);
         } elseif ($request->boolean('hapus_logo')) {
             $data['logo_path'] = null;

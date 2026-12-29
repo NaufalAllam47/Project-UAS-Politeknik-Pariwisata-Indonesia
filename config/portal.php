@@ -37,11 +37,42 @@ return [
     'upload' => [
         // Disk penyimpanan media CMS: "s3" (S3-compatible/Supabase Storage)
         // bila kredensial AWS tersedia, atau "public" (storage:link) untuk lokal.
-        'disk' => env('MEDIA_DISK') ?: (
-            env('APP_ENV') === 'testing'
-                ? 'public'
-                : (env('AWS_ACCESS_KEY_ID') && env('AWS_SECRET_ACCESS_KEY') && (env('AWS_BUCKET') || env('AWS_URL')) ? 's3' : 'public')
-        ),
+        'disk' => (static function (): string {
+            $clean = static function ($value): ?string {
+                if ($value === null) {
+                    return null;
+                }
+
+                $value = trim((string) $value);
+
+                if (strlen($value) >= 2) {
+                    $first = $value[0];
+                    $last = $value[strlen($value) - 1];
+
+                    if (($first === '"' && $last === '"') || ($first === "'" && $last === "'")) {
+                        $value = substr($value, 1, -1);
+                    }
+                }
+
+                return $value === '' ? null : $value;
+            };
+
+            $forced = $clean(env('MEDIA_DISK'));
+
+            if ($forced !== null) {
+                return strtolower($forced) === 's3' ? 's3' : 'public';
+            }
+
+            if (env('APP_ENV') === 'testing') {
+                return 'public';
+            }
+
+            $hasKey = $clean(env('AWS_ACCESS_KEY_ID')) !== null;
+            $hasSecret = $clean(env('AWS_SECRET_ACCESS_KEY')) !== null;
+            $hasTarget = $clean(env('AWS_BUCKET')) !== null || $clean(env('AWS_URL')) !== null;
+
+            return ($hasKey && $hasSecret && $hasTarget) ? 's3' : 'public';
+        })(),
         'image_mimes' => 'jpg,jpeg,png,webp',
         'image_mimetypes' => 'image/jpeg,image/png,image/webp',
         'image_max_kb' => 2048,

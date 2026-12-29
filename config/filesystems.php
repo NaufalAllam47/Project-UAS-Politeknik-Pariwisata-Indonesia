@@ -1,7 +1,57 @@
 <?php
 
-$s3Url = env('AWS_URL');
-$s3Bucket = env('AWS_BUCKET');
+$s3Env = static function (string $key) {
+    $value = env($key);
+
+    if ($value === null) {
+        return null;
+    }
+
+    $value = trim((string) $value);
+
+    if (strlen($value) >= 2) {
+        $first = $value[0];
+        $last = $value[strlen($value) - 1];
+
+        if (($first === '"' && $last === '"') || ($first === "'" && $last === "'")) {
+            $value = substr($value, 1, -1);
+        }
+    }
+
+    return $value === '' ? null : $value;
+};
+
+$s3Bool = static function ($value, bool $default = false): bool {
+    if ($value === null || $value === '') {
+        return $default;
+    }
+
+    if (is_bool($value)) {
+        return $value;
+    }
+
+    $parsed = filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+
+    return $parsed ?? $default;
+};
+
+$s3Url = $s3Env('AWS_URL');
+$s3Url = $s3Url !== null ? rtrim($s3Url, '/') : null;
+$s3Bucket = $s3Env('AWS_BUCKET');
+$s3Endpoint = $s3Env('AWS_ENDPOINT');
+$s3Endpoint = $s3Endpoint !== null ? rtrim($s3Endpoint, '/') : null;
+$s3Region = $s3Env('AWS_DEFAULT_REGION') ?: 'ap-southeast-1';
+$s3PathStyle = $s3Bool($s3Env('AWS_USE_PATH_STYLE_ENDPOINT'), false);
+
+$s3Verify = $s3Env('AWS_VERIFY_SSL');
+if ($s3Verify === null) {
+    $s3Verify = true;
+} elseif (filter_var($s3Verify, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) !== null) {
+    $s3Verify = $s3Bool($s3Verify, true);
+} elseif (! is_file($s3Verify)) {
+    // Path CA lokal tidak tersedia di server (mis. Vercel): pakai CA bawaan sistem.
+    $s3Verify = true;
+}
 
 // URL publik Supabase Storage memuat nama bucket, jadi gunakan bucket tersebut
 // agar URL yang dihasilkan selalu cocok dengan lokasi berkas yang diunggah.
@@ -58,15 +108,15 @@ return [
 
         's3' => [
             'driver' => 's3',
-            'key' => env('AWS_ACCESS_KEY_ID'),
-            'secret' => env('AWS_SECRET_ACCESS_KEY'),
-            'region' => env('AWS_DEFAULT_REGION'),
+            'key' => $s3Env('AWS_ACCESS_KEY_ID'),
+            'secret' => $s3Env('AWS_SECRET_ACCESS_KEY'),
+            'region' => $s3Region,
             'bucket' => $s3Bucket,
             'url' => $s3Url,
-            'endpoint' => env('AWS_ENDPOINT'),
-            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'endpoint' => $s3Endpoint,
+            'use_path_style_endpoint' => $s3PathStyle,
             'http' => [
-                'verify' => env('AWS_VERIFY_SSL', true),
+                'verify' => $s3Verify,
             ],
             'throw' => false,
             'report' => false,
